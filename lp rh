@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dindin por Dindin — Educação Financeira para Empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #333333;
+    --verde-medio: #444444;
+    --verde-claro: #666666;
+    --verde-menta: #cccccc;
+    --dourado: #fdbc16;
+    --dourado-claro: #fdd05e;
+    --creme: #f9f7f2;
+    --branco: #ffffff;
+    --cinza-escuro: #1c1c1c;
+    --cinza-texto: #555555;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--creme);
+    color: var(--cinza-escuro);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(249,245,238,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--verde);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--dourado); }
+  nav a.cta-nav {
+    background: var(--verde);
+    color: var(--creme);
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav a.cta-nav:hover { background: var(--verde-medio); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--verde);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    overflow: hidden;
+    gap: 4rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(74,153,117,0.2) 0%, transparent 50%);
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; right: -2%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 20rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--dourado-claro);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--branco);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dourado-claro);
+  }
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.75);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--dourado);
+    color: var(--cinza-escuro);
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--dourado-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+  }
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    animation: floatIn 0.8s ease both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 0.15s; margin-left: 2rem; }
+  .stat-card:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--dourado-claro);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--verde-medio);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .section-tag::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 18px; height: 2px;
+    background: var(--dourado);
+  }
+
+  /* ── DADOS ── */
+  .dados {
+    background: var(--branco);
+    position: relative;
+    overflow: hidden;
+  }
+  .dados::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--verde), var(--dourado), var(--verde-claro));
+  }
+  .dados-inner {
+    max-width: 1100px; margin: 0 auto;
+  }
+  .dados h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: var(--verde);
+    max-width: 600px;
+    margin-bottom: 3.5rem;
+    line-height: 1.2;
+  }
+  .dados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .dado-item {
+    border-left: 3px solid var(--dourado);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    background: var(--creme);
+    border-radius: 0 12px 12px 0;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .dado-item:hover {
+    transform: translateX(4px);
+    box-shadow: -3px 0 20px rgba(201,168,76,0.2);
+  }
+  .dado-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--verde);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .dado-num span { color: var(--dourado); }
+  .dado-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--cinza-texto);
+  }
+  .dado-fonte {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* ── NR1 ── */
+  .nr1 {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--verde-medio) 100%);
+    position: relative; overflow: hidden;
+  }
+  .nr1::after {
+    content: 'NR-1';
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 18vw, 16rem);
+    font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .nr1-inner {
+    max-width: 900px; position: relative; z-index: 2;
+  }
+  .nr1 .section-tag { color: var(--dourado-claro); }
+  .nr1 .section-tag::before { background: var(--dourado-claro); }
+  .nr1 h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 900;
+    color: var(--branco);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .nr1 > .nr1-inner > p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+  .nr1-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .nr1-check {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    transition: background 0.3s;
+  }
+  .nr1-check:hover { background: rgba(255,255,255,0.13); }
+  .nr1-check-icon {
+    width: 32px; height: 32px;
+    background: var(--dourado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+    color: var(--cinza-escuro);
+  }
+  .nr1-check p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  /* ── PROGRAMA ── */
+  .programa { background: var(--creme); }
+  .programa-inner { max-width: 1100px; margin: 0 auto; }
+  .programa h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    color: var(--verde);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .programa > .programa-inner > p {
+    color: var(--cinza-texto);
+    font-size: 1.05rem;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+  .pilares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .pilar {
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .pilar:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .pilar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--verde), var(--dourado));
+  }
+  .pilar-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1rem;
+  }
+  .pilar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+  }
+  .pilar p {
+    font-size: 0.9rem;
+    color: var(--cinza-texto);
+    line-height: 1.6;
+  }
+
+  /* ── VIDEO placeholder ── */
+  .video-placeholder {
+    background: var(--verde);
+    border-radius: 20px;
+    aspect-ratio: 16/9;
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .video-placeholder:hover { transform: scale(1.01); }
+  .video-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.2) 0%, transparent 70%);
+  }
+  .play-btn {
+    width: 72px; height: 72px;
+    background: var(--dourado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: var(--cinza-escuro);
+    position: relative; z-index: 2;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 40px rgba(201,168,76,0.4);
+  }
+  .video-placeholder:hover .play-btn {
+    transform: scale(1.1);
+    box-shadow: 0 0 60px rgba(201,168,76,0.6);
+  }
+  .video-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    position: relative; z-index: 2;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DEPOIMENTOS ── */
+  .depoimentos {
+    background: var(--branco);
+  }
+  .depoimentos h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--verde);
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .dep-card {
+    background: var(--creme);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+  }
+  .dep-card::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--verde-menta);
+    position: absolute;
+    top: 0.5rem; left: 1.2rem;
+    line-height: 1;
+  }
+  .dep-text {
+    font-size: 0.97rem;
+    line-height: 1.7;
+    color: var(--cinza-texto);
+    padding-top: 1.5rem;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .dep-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .dep-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--verde), var(--dourado));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .dep-nome { font-weight: 600; font-size: 0.9rem; color: var(--cinza-escuro); }
+  .dep-cargo { font-size: 0.8rem; color: #999; }
+  .dep-stars { color: var(--dourado); font-size: 0.85rem; letter-spacing: 2px; margin-top: 0.2rem; }
+
+  /* ── BENEFÍCIOS ── */
+  .beneficios {
+    background: var(--creme);
+  }
+  .beneficios-inner { max-width: 1100px; margin: 0 auto; }
+  .beneficios h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 900;
+    color: var(--verde);
+    margin-bottom: 3rem;
+  }
+  .bene-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .bene-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: var(--branco);
+    padding: 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  .bene-item:hover { transform: translateY(-3px); }
+  .bene-icon {
+    font-size: 1.6rem; flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: var(--creme);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bene-item h4 {
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--cinza-escuro); margin-bottom: 0.25rem;
+  }
+  .bene-item p {
+    font-size: 0.85rem; color: var(--cinza-texto); line-height: 1.5;
+  }
+
+  /* CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde) 100%);
+    text-align: center;
+    padding: 5rem 5%;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 900;
+    color: var(--branco);
+    margin-bottom: 1rem;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* ── PREÇO ── */
+  .preco {
+    background: var(--branco);
+  }
+  .preco-inner { max-width: 900px; margin: 0 auto; }
+  .preco h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+  }
+  .preco-sub {
+    color: var(--cinza-texto);
+    margin-bottom: 3rem;
+    font-size: 1rem;
+  }
+  .preco-card {
+    background: var(--creme);
+    border: 2px solid var(--dourado);
+    border-radius: 24px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .preco-card::before {
+    content: '✦ Mais popular';
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    font-size: 0.75rem; font-weight: 700;
+    color: var(--dourado);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .preco-valor {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--verde);
+    line-height: 1;
+  }
+  .preco-valor sup { font-size: 1.5rem; vertical-align: top; margin-top: 0.5rem; }
+  .preco-valor span { font-size: 1.1rem; font-weight: 400; color: var(--cinza-texto); }
+  .preco-desc { font-size: 1rem; color: var(--cinza-texto); margin-top: 0.5rem; margin-bottom: 0.3rem; }
+  .preco-colabs { font-size: 0.9rem; color: var(--verde-claro); font-weight: 600; }
+  .preco-items { list-style: none; }
+  .preco-items li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    font-size: 0.95rem; color: var(--cinza-texto);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .preco-items li::before { content: '✓'; color: var(--dourado); font-weight: 700; }
+  .escalavel {
+    background: var(--creme);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.95rem; color: var(--cinza-texto);
+  }
+  .escalavel span:first-child { font-size: 1.5rem; }
+
+  /* ── FORMULÁRIO ── */
+  .formulario { background: var(--verde); }
+  .formulario-inner { max-width: 700px; margin: 0 auto; }
+  .formulario h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--branco);
+    margin-bottom: 0.5rem;
+  }
+  .formulario p {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .form-group input {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.95rem;
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.3s, background 0.3s;
+    outline: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.35); }
+  .form-group input:focus {
+    border-color: var(--dourado);
+    background: rgba(255,255,255,0.15);
+  }
+  .btn-form {
+    width: 100%;
+    background: var(--dourado);
+    color: var(--cinza-escuro);
+    border: none;
+    border-radius: 50px;
+    padding: 1.1rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-form:hover {
+    background: var(--dourado-claro);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+  }
+
+  /* ── B2B2C ── */
+  .b2b2c {
+    background: var(--creme);
+    text-align: center;
+  }
+  .b2b2c-card {
+    max-width: 720px; margin: 0 auto;
+    background: var(--branco);
+    border-radius: 24px;
+    padding: 3.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+  }
+  .b2b2c-card .emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+  .b2b2c-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 900;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+  .b2b2c-card p {
+    color: var(--cinza-texto);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 2px solid var(--verde);
+    color: var(--verde);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover {
+    background: var(--verde);
+    color: var(--branco);
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cinza-escuro);
+    padding: 3rem 5%;
+    text-align: center;
+  }
+  footer .logo { color: var(--branco); display: block; margin-bottom: 0.5rem; font-size: 1.6rem; }
+  footer p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  footer .tagline {
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    margin: 0.5rem 0 1.5rem;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 7rem;
+      gap: 2.5rem;
+    }
+    .hero-visual { display: none; }
+    .preco-card { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Dindin <span>por</span> Dindin</div>
+  <a class="cta-nav" href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener">Solicitar proposta</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Programa de Educação Financeira Corporativa</div>
+    <h1>A saúde financeira dos seus colaboradores pode <em>custar caro</em> para sua empresa</h1>
+    <p>Endividamento, estresse e desorganização financeira impactam produtividade, absenteísmo e saúde mental — refletindo diretamente nos resultados do seu negócio.</p>
+    <a href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener" class="btn-primary">👉 Solicitar proposta para minha empresa</a>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-card">
+      <div class="stat-number">R$41,61</div>
+      <div class="stat-label">gastos por colaborador/mês em horas dedicadas a questões financeiras pessoais</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1 em 3</div>
+      <div class="stat-label">funcionários afirma que preocupações financeiras afetam sua produtividade</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3h+</div>
+      <div class="stat-label">por semana que colaboradores passam pensando em problemas financeiros no trabalho</div>
+    </div>
+  </div>
+  <div class="hero-bg-text">$$$</div>
+</section>
+
+<!-- DADOS -->
+<section class="dados">
+  <div class="dados-inner">
+    <span class="section-tag">Você sabia?</span>
+    <h2>Números que revelam um problema invisível nas empresas</h2>
+    <div class="dados-grid">
+      <div class="dado-item fade-up">
+        <div class="dado-num">R$<span>41,61</span></div>
+        <div class="dado-desc">gastos em média por colaborador por mês, representando horas dedicadas a questões financeiras pessoais durante o expediente — considerando o salário médio brasileiro de R$2.979,00.</div>
+        <div class="dado-fonte">*Fonte: Secretaria da Comunicação Social (Governo Federal)</div>
+      </div>
+      <div class="dado-item fade-up">
+        <div class="dado-num"><span>1/3</span></div>
+        <div class="dado-desc">dos funcionários em tempo integral afirma que preocupações financeiras afetam sua produtividade no trabalho. Entre esses, 56% passam 3 horas ou mais por semana no trabalho lidando com questões financeiras pessoais.</div>
+        <div class="dado-fonte">*Fonte: Pesquisa de Bem-estar Financeiro PwC, 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NR1 -->
+<section class="nr1">
+  <div class="nr1-inner">
+    <span class="section-tag">Compliance & Bem-estar</span>
+    <h2>Educação financeira também é uma aliada da NR-1</h2>
+    <p>O estresse financeiro é um dos principais fatores que impactam a saúde emocional dos colaboradores — e, consequentemente, o ambiente organizacional.</p>
+    <div class="nr1-checks">
+      <div class="nr1-check fade-up">
+        <div class="nr1-check-icon">✓</div>
+        <p>Redução de riscos psicossociais no ambiente de trabalho</p>
+      </div>
+      <div class="nr1-check fade-up">
+        <div class="nr1-check-icon">✓</div>
+        <p>Promoção do bem-estar integral dos colaboradores</p>
+      </div>
+      <div class="nr1-check fade-up">
+        <div class="nr1-check-icon">✓</div>
+        <p>Aderência às diretrizes de saúde e segurança no trabalho</p>
+      </div>
+      <div class="nr1-check fade-up">
+        <div class="nr1-check-icon">✓</div>
+        <p>Fortalecimento da cultura de cuidado com as pessoas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section class="programa">
+  <div class="programa-inner">
+    <span class="section-tag">O Programa</span>
+    <h2>É aqui que entra o Dindin por Dindin</h2>
+    <p>Um Programa de Educação Financeira continuado que acompanhará o seu colaborador durante toda a sua jornada de saúde financeira.</p>
+    <div class="pilares">
+      <div class="pilar fade-up">
+        <div class="pilar-icon">🎥</div>
+        <h3>Conteúdos Gravados</h3>
+        <p>Trilhas de aprendizado sob demanda, acessíveis a qualquer momento e no ritmo de cada colaborador.</p>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-icon">📊</div>
+        <h3>Ferramentas de Gestão</h3>
+        <p>Planilhas, calculadoras e recursos práticos para organização financeira no dia a dia.</p>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-icon">🎙️</div>
+        <h3>Palestras Mensais ao Vivo</h3>
+        <p>Encontros mensais interativos com temas relevantes e espaço para perguntas em tempo real.</p>
+      </div>
+      <div class="pilar fade-up">
+        <div class="pilar-icon">👤</div>
+        <h3>Sessão Individual</h3>
+        <p>Atendimento personalizado com educador financeiro para questões específicas de cada colaborador.</p>
+      </div>
+    </div>
+
+    <a href="https://youtu.be/BI3JKSgMQWk?si=5M2EvtaTai4Y0fEd" target="_blank" rel="noopener" style="display:block; max-width:760px; margin: 0 auto; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.18); aspect-ratio: 16/9; position: relative; background: #000; text-decoration: none;">
+      <img src="https://img.youtube.com/vi/BI3JKSgMQWk/maxresdefault.jpg" alt="Vídeo institucional Dindin por Dindin" style="width:100%; height:100%; object-fit:cover; display:block; opacity:0.85; transition: opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.85'">
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8rem;">
+        <div style="width:80px; height:80px; background:var(--dourado); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; color:#1c1c1c; box-shadow: 0 0 50px rgba(253,188,22,0.6); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">▶</div>
+        <span style="color:#fff; font-size:0.9rem; font-weight:600; letter-spacing:0.05em; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">Assistir vídeo institucional</span>
+      </div>
+    </a>
+
+    <p style="text-align:center; color: var(--cinza-texto); font-style: italic; font-size: 1rem; margin-top: 1.5rem; max-width:760px; margin-left:auto; margin-right:auto;">
+      Tudo isso com uma metodologia <strong>simples, humanizada</strong> e baseada em experiência real.
+    </p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <span class="section-tag" style="display:block; text-align:center; padding-left:0;">
+    <span style="display:inline-block; position:relative; padding-left:1.5rem;">
+      O que dizem nossos clientes
+      <span style="position:absolute; left:0; top:50%; transform:translateY(-50%); width:18px; height:2px; background:var(--dourado); display:block;"></span>
+    </span>
+  </span>
+  <h2>Quem já transformou sua equipe</h2>
+  <div class="dep-grid">
+    <div class="dep-card fade-up">
+      <p class="dep-text">Depois do programa, percebemos uma mudança real no clima da equipe. Os colaboradores chegam mais tranquilos e focados. Valeu muito o investimento.</p>
+      <div class="dep-author">
+        <div class="dep-avatar">CM</div>
+        <div>
+          <div class="dep-nome">Carla Mendes</div>
+          <div class="dep-cargo">Gerente de RH · Empresa de Tecnologia</div>
+          <div class="dep-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card fade-up">
+      <p class="dep-text">A abordagem humanizada faz toda a diferença. Não é mais uma palestra genérica — é um acompanhamento real que nossos funcionários abraçaram de verdade.</p>
+      <div class="dep-author">
+        <div class="dep-avatar">RL</div>
+        <div>
+          <div class="dep-nome">Rafael Lima</div>
+          <div class="dep-cargo">Diretor de Pessoas · Rede Varejista</div>
+          <div class="dep-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card fade-up">
+      <p class="dep-text">Implantamos para 80 colaboradores e os resultados em engajamento e bem-estar superaram qualquer benefício que já oferecemos antes.</p>
+      <div class="dep-author">
+        <div class="dep-avatar">PS</div>
+        <div>
+          <div class="dep-nome">Patricia Souza</div>
+          <div class="dep-cargo">CEO · Indústria de Alimentos</div>
+          <div class="dep-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="beneficios">
+  <div class="beneficios-inner">
+    <span class="section-tag">Resultados</span>
+    <h2>Benefícios reais para sua empresa</h2>
+    <div class="bene-grid">
+      <div class="bene-item fade-up">
+        <div class="bene-icon">🎯</div>
+        <div>
+          <h4>Mais produtividade e foco</h4>
+          <p>Colaboradores sem estresse financeiro entregam mais e com mais qualidade.</p>
+        </div>
+      </div>
+      <div class="bene-item fade-up">
+        <div class="bene-icon">📉</div>
+        <div>
+          <h4>Menos afastamentos</h4>
+          <p>Redução de absenteísmo relacionado ao estresse e saúde mental.</p>
+        </div>
+      </div>
+      <div class="bene-item fade-up">
+        <div class="bene-icon">💼</div>
+        <div>
+          <h4>RH mais valorizado</h4>
+          <p>Fortalecimento da proposta de valor e da área de Gente & Gestão.</p>
+        </div>
+      </div>
+      <div class="bene-item fade-up">
+        <div class="bene-icon">😊</div>
+        <div>
+          <h4>Clima organizacional</h4>
+          <p>Ambiente de trabalho mais saudável, positivo e colaborativo.</p>
+        </div>
+      </div>
+      <div class="bene-item fade-up">
+        <div class="bene-icon">🏆</div>
+        <div>
+          <h4>Diferencial competitivo</h4>
+          <p>Benefício único que atrai e retém talentos no mercado.</p>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center;">
+      <a href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener" class="btn-primary">👉 Solicitar proposta para minha empresa</a>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇO -->
+<section class="preco">
+  <div class="preco-inner">
+    <span class="section-tag">Planos</span>
+    <h2>Simples, transparente e escalável</h2>
+    <p class="preco-sub">Planos que crescem junto com o tamanho da sua empresa.</p>
+
+    <div class="preco-card fade-up">
+      <div>
+        <div style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dourado); margin-bottom: 0.5rem;">💡 Plano Starter</div>
+        <div class="preco-valor"><sup>R$</sup>199<span>,90/mês</span></div>
+        <div class="preco-desc">Para pequenas equipes</div>
+        <div class="preco-colabs">👥 Até 25 colaboradores</div>
+      </div>
+      <ul class="preco-items">
+        <li>Conteúdos gravados ilimitados</li>
+        <li>Ferramentas de gestão financeira</li>
+        <li>1 Palestra mensal ao vivo</li>
+        <li>Sessão individual com educador financeiro</li>
+        <li>Suporte dedicado</li>
+      </ul>
+    </div>
+
+    <div class="escalavel fade-up">
+      <span>📈</span>
+      <div>
+        <strong>Planos escaláveis</strong> conforme o tamanho da sua empresa. Mais colaboradores? Temos a solução ideal para você.
+        <a href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener" style="color: var(--verde-medio); font-weight: 600; text-decoration: none; margin-left: 0.3rem;">Solicite uma proposta personalizada →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section class="formulario" id="formulario">
+  <div class="formulario-inner">
+    <span class="section-tag" style="color: var(--dourado-claro);">
+      <span style="display:inline-block; position:relative; padding-left:1.5rem;">
+        Contato
+        <span style="position:absolute; left:0; top:50%; transform:translateY(-50%); width:18px; height:2px; background:var(--dourado-claro); display:block;"></span>
+      </span>
+    </span>
+    <h2>Solicite agora uma proposta personalizada</h2>
+    <p>Preencha o formulário e entraremos em contato em até 24 horas.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" placeholder="Nome da empresa">
+      </div>
+      <div class="form-group">
+        <label>Nº de colaboradores</label>
+        <input type="number" placeholder="Ex: 50">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(00) 00000-0000">
+      </div>
+      <div class="form-group full">
+        <label>E-mail corporativo</label>
+        <input type="email" placeholder="voce@empresa.com.br">
+      </div>
+    </div>
+    <a href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener" class="btn-form" style="display:block; text-align:center; text-decoration:none;">👉 Enviar solicitação</a>
+  </div>
+</section>
+
+<!-- B2B2C -->
+<section class="b2b2c">
+  <div class="b2b2c-card fade-up">
+    <div class="emoji">🌐</div>
+    <h2>Soluções também para o seu ecossistema</h2>
+    <p>Além dos colaboradores, oferecemos planos personalizados para empresas que desejam levar educação financeira aos seus clientes (B2B2C), gerando valor, fidelização e impacto social positivo.</p>
+    <a href="https://api.whatsapp.com/send/?phone=5541991189193" target="_blank" rel="noopener" class="btn-outline">Conheça mais →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Dindin <span style="color: var(--dourado);">por</span> Dindin</div>
+  <p class="tagline">Transformar a relação das pessoas com o dinheiro é transformar vidas — e empresas também.</p>
+  <p>© 2025 Dindin por Dindin · Programa de Educação Financeira Corporativa</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for CTAs
+  document.querySelectorAll('a[href="#formulario"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('formulario').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
